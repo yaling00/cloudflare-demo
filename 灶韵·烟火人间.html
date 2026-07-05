@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灶韵·烟火人间 | 传统餐饮品牌</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;background:#FFF8F0;color:#3E2723;overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+ul{list-style:none}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+:root{
+  --red:#C23A2B;
+  --red-dark:#9A2E22;
+  --red-light:#E85D4A;
+  --brown:#8B5E3C;
+  --brown-light:#A67B5B;
+  --brown-lighter:#D4B896;
+  --cream:#FFF8F0;
+  --cream-dark:#F5E6D3;
+  --dark:#3E2723;
+  --gold:#D4A84B;
+  --white:#FFFFFF;
+  --shadow:rgba(62,39,35,0.12);
+  --radius:12px;
+}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#F5E6D3}
+::-webkit-scrollbar-thumb{background:#C23A2B;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#9A2E22}
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(62,39,23,0.92);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:0 20px;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(212,168,75,0.2);
+  transition:background 0.4s
+}
+.navbar.scrolled{background:rgba(62,39,23,0.98)}
+.nav-brand{
+  display:flex;align-items:center;gap:10px;
+  font-size:1.3rem;font-weight:700;color:#F5E6D3;
+  letter-spacing:2px
+}
+.nav-brand .icon{font-size:1.5rem}
+.nav-links{display:flex;gap:4px}
+.nav-links a{
+  padding:8px 16px;border-radius:8px;
+  font-size:0.9rem;color:#D4B896;font-weight:500;
+  transition:all 0.3s;position:relative
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);
+  width:0;height:2px;background:var(--gold);border-radius:1px;
+  transition:width 0.3s
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-links a:hover::after,.nav-links a.active::after{width:60%}
+.nav-toggle{
+  display:none;flex-direction:column;gap:5px;cursor:pointer;
+  background:none;border:none;padding:8px
+}
+.nav-toggle span{
+  display:block;width:24px;height:2px;background:#D4B896;
+  border-radius:2px;transition:all 0.3s
+}
+.nav-toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.nav-toggle.active span:nth-child(2){opacity:0}
+.nav-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.hero{
+  position:relative;width:100%;height:100vh;min-height:600px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;margin-top:0
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:linear-gradient(135deg,#2C1810 0%,#4A2A1A 40%,#3E2723 100%);
+}
+.hero-bg .overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,0.3) 0%,rgba(62,39,35,0.6) 100%);
+  z-index:1
+}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:0.55}
+.hero-particles{
+  position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none
+}
+.particle{
+  position:absolute;width:4px;height:4px;
+  background:#D4A84B;border-radius:50%;
+  opacity:0;animation:particleFloat 6s infinite
+}
+.particle:nth-child(1){left:10%;animation-delay:0s;animation-duration:5s}
+.particle:nth-child(2){left:25%;animation-delay:1s;animation-duration:7s}
+.particle:nth-child(3){left:40%;animation-delay:2s;animation-duration:6s}
+.particle:nth-child(4){left:55%;animation-delay:0.5s;animation-duration:8s}
+.particle:nth-child(5){left:70%;animation-delay:3s;animation-duration:5.5s}
+.particle:nth-child(6){left:85%;animation-delay:1.5s;animation-duration:6.5s}
+.particle:nth-child(7){left:50%;animation-delay:2.5s;animation-duration:7.5s}
+.particle:nth-child(8){left:15%;animation-delay:3.5s;animation-duration:5.2s}
+@keyframes particleFloat{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  20%{opacity:1}
+  80%{opacity:1}
+  100%{transform:translateY(-10vh) scale(1);opacity:0}
+}
+.hero-content{
+  position:relative;z-index:2;text-align:center;
+  padding:0 20px;max-width:800px
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 20px;border-radius:20px;
+  background:rgba(212,168,75,0.15);
+  border:1px solid rgba(212,168,75,0.3);
+  color:var(--gold);font-size:0.85rem;letter-spacing:2px;
+  margin-bottom:24px;animation:fadeInDown 0.8s ease
+}
+.hero-title{
+  font-size:clamp(2.5rem,8vw,5rem);font-weight:800;
+  color:var(--cream);letter-spacing:6px;line-height:1.2;
+  margin-bottom:16px;animation:fadeInUp 0.8s ease 0.2s both
+}
+.hero-title .highlight{color:var(--gold)}
+.hero-sub{
+  font-size:clamp(1rem,2.5vw,1.4rem);color:rgba(245,230,211,0.85);
+  letter-spacing:4px;margin-bottom:32px;font-weight:300;
+  animation:fadeInUp 0.8s ease 0.4s both
+}
+.hero-slogan{
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
+  margin-bottom:40px;animation:fadeInUp 0.8s ease 0.6s both
+}
+.hero-slogan span{
+  padding:8px 20px;border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(212,168,75,0.2);
+  color:rgba(245,230,211,0.9);font-size:0.9rem;letter-spacing:1px;
+  transition:all 0.3s
+}
+.hero-slogan span:hover{background:rgba(212,168,75,0.15);border-color:var(--gold);transform:translateY(-2px)}
+.hero-actions{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  animation:fadeInUp 0.8s ease 0.8s both
+}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 36px;border-radius:50px;
+  font-size:1rem;font-weight:600;cursor:pointer;
+  transition:all 0.3s;border:none;letter-spacing:2px
+}
+.btn-primary{background:var(--red);color:var(--white)}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(194,58,43,0.3)}
+.btn-outline{
+  background:transparent;border:2px solid rgba(212,168,75,0.5);
+  color:var(--gold)
+}
+.btn-outline:hover{background:rgba(212,168,75,0.1);border-color:var(--gold);transform:translateY(-2px)}
+.hero-scroll{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(245,230,211,0.6);font-size:0.75rem;letter-spacing:2px;
+  animation:fadeInUp 0.8s ease 1.2s both
+}
+.scroll-line{
+  width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollPulse 2s infinite
+}
+@keyframes scrollPulse{
+  0%,100%{opacity:0.5;transform:scaleY(1)}
+  50%{opacity:1;transform:scaleY(1.2)}
+}
+.section{
+  padding:100px 0;position:relative
+}
+.section-header{
+  text-align:center;margin-bottom:60px
+}
+.section-label{
+  display:inline-block;padding:4px 16px;border-radius:20px;
+  background:rgba(194,58,43,0.08);color:var(--red);
+  font-size:0.8rem;font-weight:600;letter-spacing:3px;
+  margin-bottom:12px;text-transform:uppercase
+}
+.section-title{
+  font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;
+  color:var(--dark);letter-spacing:4px;margin-bottom:12px
+}
+.section-title .highlight{color:var(--red)}
+.section-desc{
+  color:var(--brown-light);font-size:1rem;max-width:600px;margin:0 auto;letter-spacing:1px
+}
+.section-divider{
+  width:60px;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));
+  margin:16px auto 0;border-radius:2px
+}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeInDown{
+  from{opacity:0;transform:translateY(-30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{
+  opacity:0;transform:translateY(30px);transition:all 0.7s ease
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all 0.7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:all 0.7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(0.9);transition:all 0.6s ease}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.history-section{background:var(--cream-dark)}
+.timeline{
+  position:relative;max-width:800px;margin:0 auto;padding:20px 0
+}
+.timeline::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:3px;height:100%;
+  background:linear-gradient(to bottom,var(--red),var(--gold),var(--brown-light));
+  border-radius:2px
+}
+.timeline-item{
+  position:relative;margin-bottom:60px;width:100%;
+  display:flex;justify-content:center
+}
+.timeline-item:last-child{margin-bottom:0}
+.timeline-dot{
+  position:absolute;left:50%;transform:translateX(-50%);
+  width:20px;height:20px;border-radius:50%;
+  background:var(--red);border:4px solid var(--cream-dark);
+  z-index:2;box-shadow:0 0 0 3px var(--red);
+  transition:all 0.3s
+}
+.timeline-item:hover .timeline-dot{
+  background:var(--gold);box-shadow:0 0 0 3px var(--gold),0 0 20px rgba(212,168,75,0.3)
+}
+.timeline-card{
+  width:calc(50% - 40px);padding:24px;border-radius:var(--radius);
+  background:var(--white);box-shadow:0 4px 20px var(--shadow);
+  transition:all 0.4s;position:relative
+}
+.timeline-item:nth-child(odd) .timeline-card{margin-right:auto;margin-left:0}
+.timeline-item:nth-child(even) .timeline-card{margin-left:auto;margin-right:0}
+.timeline-card:hover{
+  transform:translateY(-4px);box-shadow:0 8px 32px rgba(62,39,35,0.15)
+}
+.timeline-card .year{
+  display:inline-block;padding:4px 16px;border-radius:6px;
+  background:var(--red);color:var(--white);
+  font-size:0.85rem;font-weight:700;letter-spacing:1px;
+  margin-bottom:12px
+}
+.timeline-card h3{
+  font-size:1.1rem;color:var(--dark);margin-bottom:8px;letter-spacing:1px
+}
+.timeline-card p{
+  font-size:0.9rem;color:var(--brown-light);line-height:1.7
+}
+.timeline-card .tag{
+  display:inline-block;padding:2px 10px;border-radius:4px;
+  background:rgba(212,168,75,0.12);color:var(--brown);
+  font-size:0.78rem;margin-top:8px;letter-spacing:1px
+}
+.culture-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
+  max-width:900px;margin:0 auto
+}
+.culture-card{
+  border-radius:var(--radius);overflow:hidden;
+  background:var(--white);box-shadow:0 4px 20px var(--shadow);
+  transition:all 0.4s;position:relative;cursor:pointer
+}
+.culture-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(62,39,35,0.18)}
+.culture-card-img{
+  width:100%;height:200px;overflow:hidden;position:relative
+}
+.culture-card-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.6s ease
+}
+.culture-card:hover .culture-card-img img{transform:scale(1.08)}
+.culture-card-img .overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(62,39,35,0.5),transparent 50%);
+  z-index:1
+}
+.culture-card-body{padding:24px;position:relative}
+.culture-card-body .icon-wrap{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:12px
+}
+.culture-card:nth-child(1) .icon-wrap{background:rgba(194,58,43,0.1);color:var(--red)}
+.culture-card:nth-child(2) .icon-wrap{background:rgba(139,94,60,0.1);color:var(--brown)}
+.culture-card:nth-child(3) .icon-wrap{background:rgba(212,168,75,0.12);color:var(--gold)}
+.culture-card:nth-child(4) .icon-wrap{background:rgba(194,58,43,0.08);color:var(--red-dark)}
+.culture-card-body h3{
+  font-size:1.15rem;color:var(--dark);margin-bottom:8px;letter-spacing:1px
+}
+.culture-card-body p{
+  font-size:0.88rem;color:var(--brown-light);line-height:1.8
+}
+.menu-section{background:var(--cream-dark)}
+.menu-tabs{
+  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:40px
+}
+.menu-tab{
+  padding:10px 28px;border-radius:50px;cursor:pointer;
+  font-size:0.95rem;font-weight:600;letter-spacing:1px;
+  transition:all 0.3s;border:2px solid transparent;
+  background:rgba(255,255,255,0.7);color:var(--brown)
+}
+.menu-tab:hover{background:rgba(194,58,43,0.06);border-color:rgba(194,58,43,0.2)}
+.menu-tab.active{
+  background:var(--red);color:var(--white);
+  border-color:var(--red);box-shadow:0 4px 12px rgba(194,58,43,0.25)
+}
+.menu-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  max-width:1000px;margin:0 auto
+}
+.menu-item{
+  border-radius:var(--radius);overflow:hidden;
+  background:var(--white);box-shadow:0 2px 12px var(--shadow);
+  transition:all 0.4s;opacity:0;transform:scale(0.95);
+  animation:menuIn 0.4s ease forwards
+}
+.menu-item.hide{display:none}
+.menu-item:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 8px 30px rgba(62,39,35,0.15)}
+.menu-item-img{
+  width:100%;height:160px;overflow:hidden;position:relative
+}
+.menu-item-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.5s ease
+}
+.menu-item:hover .menu-item-img img{transform:scale(1.1)}
+.menu-item-img .badge{
+  position:absolute;top:10px;right:10px;
+  padding:4px 12px;border-radius:20px;
+  background:var(--red);color:var(--white);
+  font-size:0.78rem;font-weight:600;z-index:2
+}
+.menu-item-body{padding:16px}
+.menu-item-body .name-row{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:6px
+}
+.menu-item-body .name-row h4{
+  font-size:1rem;color:var(--dark);letter-spacing:1px
+}
+.menu-item-body .name-row .price{
+  font-size:1.1rem;font-weight:700;color:var(--red);letter-spacing:1px
+}
+.menu-item-body .name-row .price small{font-size:0.75rem;font-weight:400}
+.menu-item-body .desc{
+  font-size:0.82rem;color:var(--brown-light);line-height:1.6
+}
+@keyframes menuIn{
+  to{opacity:1;transform:scale(1)}
+}
+.footer{
+  background:var(--dark);color:rgba(245,230,211,0.7);
+  padding:60px 0 30px
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px
+}
+.footer-brand h3{
+  font-size:1.3rem;color:var(--cream);margin-bottom:12px;letter-spacing:2px
+}
+.footer-brand p{font-size:0.88rem;line-height:1.8;max-width:360px}
+.footer-brand .brand-slogan{
+  color:var(--gold);font-size:0.85rem;margin-top:8px;letter-spacing:2px
+}
+.footer-col h4{
+  color:var(--cream);font-size:1rem;margin-bottom:16px;letter-spacing:2px
+}
+.footer-col a{
+  display:block;padding:4px 0;font-size:0.88rem;
+  transition:all 0.3s;color:rgba(245,230,211,0.6)
+}
+.footer-col a:hover{color:var(--gold);padding-left:4px}
+.footer-bottom{
+  border-top:1px solid rgba(245,230,211,0.1);
+  padding-top:24px;text-align:center;
+  font-size:0.82rem;color:rgba(245,230,211,0.4);letter-spacing:1px
+}
+@media(max-width:900px){
+  .menu-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{
+    position:fixed;top:64px;left:0;right:0;
+    flex-direction:column;background:rgba(62,39,23,0.98);
+    backdrop-filter:blur(12px);padding:16px;
+    gap:4px;transform:translateY(-120%);opacity:0;
+    transition:all 0.4s;border-bottom:1px solid rgba(212,168,75,0.15);
+    pointer-events:none
+  }
+  .nav-links.open{transform:translateY(0);opacity:1;pointer-events:all}
+  .nav-toggle{display:flex}
+  .timeline::before{left:20px}
+  .timeline-dot{left:20px}
+  .timeline-card{width:calc(100% - 50px);margin-left:50px!important;margin-right:0!important}
+  .culture-grid{grid-template-columns:1fr;max-width:500px}
+  .menu-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto}
+  .footer-grid{grid-template-columns:1fr;text-align:center}
+  .footer-brand p{max-width:100%}
+  .footer-col a:hover{padding-left:0}
+  .hero-title{letter-spacing:3px}
+  .section{padding:70px 0}
+}
+@media(max-width:480px){
+  .hero-actions{flex-direction:column;align-items:center}
+  .hero-slogan span{font-size:0.8rem;padding:6px 14px}
+  .menu-tab{padding:8px 20px;font-size:0.85rem}
+  .timeline-card{padding:18px}
+}
+</style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-brand"><span class="icon">🔥</span> 灶韵·烟火</div>
+  <button class="nav-toggle" id="navToggle" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#home" class="active">首页</a>
+    <a href="#history">发展历程</a>
+    <a href="#culture">餐饮文化</a>
+    <a href="#menu">分类菜单</a>
+  </div>
+</nav>
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img id="heroImg" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&h=1000&fit=crop" alt="灶韵烟火美食背景">
+    <div class="overlay"></div>
+  </div>
+  <div class="hero-particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 始于1998 · 地道中国味</div>
+    <h1 class="hero-title">灶韵·<span class="highlight">烟火人间</span></h1>
+    <p class="hero-sub">一灶薪火烹百味 · 半盏人间品春秋</p>
+    <div class="hero-slogan">
+      <span>🔥 真火现炒</span>
+      <span>🥟 手工匠心</span>
+      <span>🌶️ 地道风味</span>
+      <span>🍵 以食会友</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-primary">✨ 浏览菜单</a>
+      <a href="#culture" class="btn btn-outline">了解我们</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section class="section history-section" id="history">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">History</div>
+      <h2 class="section-title">发展<span class="highlight">历程</span></h2>
+      <p class="section-desc">二十余载薪火相传，每一步都是对美食的执着与热爱</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal-left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="year">1998</span>
+          <h3>街角小店 · 薪火初燃</h3>
+          <p>创始人张师傅在成都老街巷口开起第一家灶韵小馆，仅八张方桌，一口铁锅，以一道麻辣水煮鱼打响名号。日复一日真火现炒，街坊邻里的口碑在烟火气中悄然生长。</p>
+          <span class="tag">📍 成都 · 锦江区</span>
+        </div>
+      </div>
+      <div class="timeline-item reveal-right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="year">2005</span>
+          <h3>首家分店 · 味传巴蜀</h3>
+          <p>七年沉淀后，灶韵在春熙路开出第一家分店，首次引入开放式明档厨房，让食客亲眼见证每一道菜的烟火淬炼。同年研发团队走访川渝36县，收录百余道民间失传菜谱。</p>
+          <span class="tag">📍 成都 · 春熙路</span>
+        </div>
+      </div>
+      <div class="timeline-item reveal-left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="year">2012</span>
+          <h3>品牌升级 · 走出四川</h3>
+          <p>灶韵正式注册品牌商标，确立"真火现炒、手工匠心"为核心价值。北京、上海、深圳三店齐开，将巴蜀烟火气带到更广阔的城市餐桌。同年建立中央厨房与自有供应链体系。</p>
+          <span class="tag">📍 北京 · 三里屯</span>
+        </div>
+      </div>
+      <div class="timeline-item reveal-right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="year">2018</span>
+          <h3>匠心传承 · 名扬海外</h3>
+          <p>灶韵入选"中国餐饮百强品牌"，受邀在东京、新加坡开设海外分店。品牌纪录片《灶火》在央视播出，全网播放量破亿。同年创立"灶韵烹饪学院"，培养新一代中餐传承人。</p>
+          <span class="tag">📍 东京 · 银座</span>
+        </div>
+      </div>
+      <div class="timeline-item reveal-left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="year">2024</span>
+          <h3>全新篇章 · 未来可期</h3>
+          <p>全国门店突破200家，推出"灶韵·烟火市集"新业态，将传统美食与城市文化空间融合。持续探索数字化餐饮体验，让更多人感受到中华美食的温暖与力量。</p>
+          <span class="tag">📍 全国 · 200+门店</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="culture">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Culture</div>
+      <h2 class="section-title">餐饮<span class="highlight">文化</span></h2>
+      <p class="section-desc">一餐一饭皆有故事，四味真髓承载着我们对美食的全部理解</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="culture-grid">
+      <div class="culture-card reveal-scale">
+        <div class="culture-card-img">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&h=400&fit=crop" alt="地域风味" loading="lazy">
+          <div class="overlay"></div>
+        </div>
+        <div class="culture-card-body">
+          <div class="icon-wrap">🌶️</div>
+          <h3>地域风味 · 一城一味</h3>
+          <p>灶韵的足迹遍布大江南北，每一座城市都有它独特的味觉记忆。我们的厨师团队深入各地，将川菜的麻辣鲜香、粤菜的本味清鲜、湘菜的酸辣浓烈、江浙菜的温婉细腻，以最地道的烹饪方式呈现于餐桌之上。</p>
+        </div>
+      </div>
+      <div class="culture-card reveal-scale" style="transition-delay:0.1s">
+        <div class="culture-card-img">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=400&fit=crop" alt="手工匠心" loading="lazy">
+          <div class="overlay"></div>
+        </div>
+        <div class="culture-card-body">
+          <div class="icon-wrap">👨‍🍳</div>
+          <h3>手工匠心 · 真火淬炼</h3>
+          <p>坚持"手工现做，拒绝预制"，是灶韵从创立第一天起就刻在骨子里的执念。每一份酱料都是当天熬制，每一根面条都经过反复揉拉，每一道菜都经明火铁锅爆炒，让烟火气成为菜品最动人的底色。</p>
+        </div>
+      </div>
+      <div class="culture-card reveal-scale" style="transition-delay:0.2s">
+        <div class="culture-card-img">
+          <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&h=400&fit=crop" alt="待客文化" loading="lazy">
+          <div class="overlay"></div>
+        </div>
+        <div class="culture-card-body">
+          <div class="icon-wrap">🍵</div>
+          <h3>待客文化 · 以食会友</h3>
+          <p>在中国人的饭桌上，食物从来不只是食物。灶韵传承"宾至如归"的待客之道——进门一杯热茶，落座一份小食，离店一声问候。我们希望每一位走进灶韵的客人，都能像回到自家饭桌前一样自在温暖。</p>
+        </div>
+      </div>
+      <div class="culture-card reveal-scale" style="transition-delay:0.3s">
+        <div class="culture-card-img">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop" alt="品牌理念" loading="lazy">
+          <div class="overlay"></div>
+        </div>
+        <div class="culture-card-body">
+          <div class="icon-wrap">💫</div>
+          <h3>品牌理念 · 薪火相传</h3>
+          <p>"灶韵"二字，灶是传承的载体，韵是味道的灵魂。我们相信，真正的美食能跨越地域与代际，连接人与人之间的情感。灶韵不仅是一家餐饮品牌，更是一个让中华美食文化活起来、传下去的共同家园。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Menu</div>
+      <h2 class="section-title">分类<span class="highlight">菜单</span></h2>
+      <p class="section-desc">真火现炒 · 手工匠心 · 每一道都是招牌</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="menu-tabs" id="menuTabs">
+      <div class="menu-tab active" data-tab="signature">⭐ 招牌菜</div>
+      <div class="menu-tab" data-tab="hot">🔥 热菜</div>
+      <div class="menu-tab" data-tab="snack">🥟 小吃</div>
+      <div class="menu-tab" data-tab="drink">🍹 饮品</div>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🔥 灶韵·烟火人间</h3>
+        <p>始于1998年的地道中国味，坚持真火现炒、手工匠心。让每一口饭菜都带着温暖的烟火气，让每一次用餐都成为美好的记忆。</p>
+        <p class="brand-slogan">一灶薪火烹百味 · 半盏人间品春秋</p>
+      </div>
+      <div class="footer-col">
+        <h4>探索</h4>
+        <a href="#home">首页</a>
+        <a href="#history">发展历程</a>
+        <a href="#culture">餐饮文化</a>
+        <a href="#menu">分类菜单</a>
+      </div>
+      <div class="footer-col">
+        <h4>联系</h4>
+        <a href="#">📞 400-888-1998</a>
+        <a href="#">📧 hello@zaoyun.com</a>
+        <a href="#">📍 成都 · 锦江区老街23号</a>
+        <a href="#">🕐 11:00 - 22:00</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 灶韵·烟火人间 版权所有 | 蜀ICP备2024XXXXXX号
+    </div>
+  </div>
+</footer>
+<script>
+const menuData = {
+  signature: [
+    { name:'灶韵水煮鱼', price:68, unit:'份', img:'https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&h=300&fit=crop', desc:'活鱼现杀，热油泼洒，辣椒花椒的香气瞬间迸发，鱼片嫩滑入味。', badge:'🔥 桌桌必点' },
+    { name:'秘制红烧肉', price:58, unit:'份', img:'https://images.unsplash.com/photo-1623689044976-29664f40f1c4?w=400&h=300&fit=crop', desc:'精选五花肉，慢火炖煮三小时，色泽红亮，肥而不腻入口即化。', badge:'⭐ 招牌' },
+    { name:'麻辣香锅', price:78, unit:'份', img:'https://images.unsplash.com/photo-1583223667854-e0e05b1ad4f0?w=400&h=300&fit=crop', desc:'十余种新鲜食材自选搭配，秘制麻辣酱料爆炒，锅气十足。', badge:'🔥 人气王' },
+    { name:'宫保虾球', price:72, unit:'份', img:'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&h=300&fit=crop', desc:'大颗鲜虾仁搭配花生、干椒，酸甜微辣，口感层次丰富。', badge:'✨ 新派' },
+    { name:'酸菜鱼', price:66, unit:'份', img:'https://images.unsplash.com/photo-1603366445787-09714680cbf1?w=400&h=300&fit=crop', desc:'老坛酸菜搭配鲜嫩鱼片，汤色金黄，酸爽开胃，回味悠长。', badge:'🥇 经典' },
+    { name:'招牌烤鸭', price:88, unit:'半只', img:'https://images.unsplash.com/photo-1564425246644-86a1a3bdb480?w=400&h=300&fit=crop', desc:'果木炭火慢烤，皮脆肉嫩，搭配手工荷叶饼与秘制甜面酱。', badge:'⭐ 必点' },
+  ],
+  hot: [
+    { name:'尖椒回锅肉', price:48, unit:'份', img:'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop', desc:'五花肉煸炒出油，配以青尖椒和豆瓣酱，咸香微辣，下饭神菜。' },
+    { name:'干锅手撕包菜', price:36, unit:'份', img:'https://images.unsplash.com/photo-1559715541-5b5e7acd8cf7?w=400&h=300&fit=crop', desc:'包菜手撕成片，大火爆炒锁住水分，干辣椒增香，微焦脆爽。' },
+    { name:'蒜蓉粉丝蒸虾', price:62, unit:'份', img:'https://images.unsplash.com/photo-1625943553852-781c6dd46faa?w=400&h=300&fit=crop', desc:'鲜活基围虾铺在粉丝上，金银蒜蓉点缀，蒸出鲜甜本味。' },
+    { name:'麻婆豆腐', price:32, unit:'份', img:'https://images.unsplash.com/photo-1582452919408-aca5e65e4f0b?w=400&h=300&fit=crop', desc:'嫩豆腐在麻辣汤汁中轻轻翻滚，花椒面撒上去的一刻香气扑鼻。' },
+    { name:'鱼香肉丝', price:42, unit:'份', img:'https://images.unsplash.com/photo-1559847844-5315695dadae?w=400&h=300&fit=crop', desc:'里脊肉丝与木耳、青笋同炒，酸甜微辣，鱼香味型教科书级呈现。' },
+    { name:'葱烧海参', price:98, unit:'份', img:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=300&fit=crop', desc:'上等海参搭配山东大葱，浓油赤酱慢烧，软糯入味，宴席首选。' },
+  ],
+  snack: [
+    { name:'手工小笼包', price:28, unit:'笼', img:'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=400&h=300&fit=crop', desc:'现擀现包，皮薄馅鲜，咬开一小口先喝汤，满口都是幸福的滋味。', badge:'🥟 手工现做' },
+    { name:'红糖糍粑', price:22, unit:'份', img:'images.unsplash.com/photo-1551024601-bec78aea704b?w=400&h=300&fit=cropfit=crop', desc:'糯米捶打至绵软拉丝，炸至金黄后淋上浓稠红糖浆，撒黄豆粉。' },
+    { name:'麻辣冷吃兔', price:38, unit:'份', img:'images.unsplash.com/photo-1603073163308-9654c3fb70b2?w=400&h=300&fit=cropfit=crop', desc:'兔肉切丁腌制后冷油慢炸，配以干辣椒和花椒，下酒绝配。' },
+    { name:'葱油拌面', price:18, unit:'份', img:'https://images.unsplash.com/photo-1552611052-33e04de1b100?w=400&h=300&fit=crop', desc:'碱水面过凉后与葱油充分拌匀，焦香的葱酥是点睛之笔。', badge:'🍜 人气小吃' },
+    { name:'椒盐炸鲜奶', price:26, unit:'份', img:'https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?w=400&h=300&fit=crop', desc:'鲜奶冻切块裹面糊油炸，外酥里嫩，撒椒盐与海苔碎。' },
+    { name:'酸辣粉', price:24, unit:'份', img:'https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&h=300&fit=crop', desc:'红薯手工粉条，搭配酥花生、榨菜末、香菜，酸辣汤底够劲。', badge:'🌶️ 经典' },
+  ],
+  drink: [
+    { name:'老北京酸梅汤', price:16, unit:'杯', img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&h=300&fit=crop', desc:'乌梅、山楂、甘草、桂花古法熬制，冰镇后入口酸甜沁凉。' },
+    { name:'桂花酒酿圆子', price:22, unit:'碗', img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&h=300&fit=crop', desc:'手工小圆子配甜酒酿，撒干桂花，温润甘甜，暖胃暖心。' },
+    { name:'茉莉花茶', price:18, unit:'壶', img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop', desc:'选用福州茉莉花茶，花香馥郁茶汤清亮，解腻清口。', badge:'🍵 解腻' },
+    { name:'鲜榨西瓜汁', price:20, unit:'杯', img:'images.unsplash.com/photo-1551024601-bec78aea704b?w=400&h=300&fit=cropfit=crop', desc:'当季西瓜现切现榨，无添加纯天然，清甜解暑。' },
+    { name:'姜枣暖身饮', price:18, unit:'杯', img:'https://images.unsplash.com/photo-1556881286-fc6915169721?w=400&h=300&fit=crop', desc:'老姜与红枣慢火熬煮，加少许红糖，冬日暖身首选。' },
+    { name:'青梅气泡水', price:24, unit:'杯', img:'images.unsplash.com/photo-1534352956036-cd81e27dd615?w=400&h=300&fit=cropfit=crop', desc:'自酿青梅露搭配气泡水，酸甜清爽，夏日解暑必备。', badge:'✨ 夏日限定' },
+  ]
+};
+
+function renderMenu(category){
+  const grid=document.getElementById('menuGrid');
+  const items=menuData[category]||[];
+  grid.innerHTML=items.map((item,i)=>`
+    <div class="menu-item" style="animation-delay:${i*0.07}s">
+      <div class="menu-item-img">
+        <img src="${item.img}" alt="${item.name}" loading="lazy">
+        ${item.badge?`<span class="badge">${item.badge}</span>`:''}
+      </div>
+      <div class="menu-item-body">
+        <div class="name-row">
+          <h4>${item.name}</h4>
+          <span class="price">¥${item.price} <small>/${item.unit}</small></span>
+        </div>
+        <p class="desc">${item.desc}</p>
+      </div>
+    </div>
+  `).join('');
+}
+document.querySelectorAll('.menu-tab').forEach(tab=>{
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+    this.classList.add('active');
+    renderMenu(this.dataset.tab);
+  });
+});
+renderMenu('signature');
+
+const sections=document.querySelectorAll('.section,.hero');
+const navLinks=document.querySelectorAll('.nav-links a');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const id=entry.target.id;
+      navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+sections.forEach(s=>observer.observe(s));
+
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('visible')}
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>revealObserver.observe(el));
+
+document.getElementById('navToggle').addEventListener('click',function(){
+  this.classList.toggle('active');
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    document.getElementById('navToggle').classList.remove('active');
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80);
+});
+</script>
+</body>
+</html>
